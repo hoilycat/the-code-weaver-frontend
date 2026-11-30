@@ -326,7 +326,7 @@
 .mag-wide-hero {
   width: 100%;
   margin: 0;
-  padding: 92px 0 0; /* 고정 BACK 버튼이 대표 이미지를 가리지 않도록 위쪽 띠 확보 */
+  padding: 0; /* BACK 버튼은 fixed로 이미지 위에 떠 있으므로 위쪽 띠 없이 바로 시작 */
   overflow: hidden;
   margin-bottom: 24px;
 }
@@ -1873,7 +1873,7 @@
   /* 2. 헤더 섹션 (슬림화) */
   .mag-wide-hero {
     margin-bottom: 40px;
-    padding-top: 64px; /* 모바일 BACK 버튼(top 14px) 높이에 맞춘 띠 */
+    padding-top: 0;
   }
   .hero-img-wrapper {
     height: 35vh;
