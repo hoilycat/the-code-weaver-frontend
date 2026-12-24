@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { API_BASE_URL, getImageUrl } from '../../config';
+import { adminFetch, isAdmin } from '../../adminAuth';
 import { buildProjectDescription, EMPTY_PROJECT_NOTES, extractProjectDraft, PROJECT_TYPE_OPTIONS, TECH_OPTIONS } from './projectNotes';
 import './ProjectDetail.css'; 
 
@@ -21,8 +22,7 @@ const ProjectEdit = () => {
 
   // 1. 🛡️ 보안 및 기존 데이터 불러오기
   useEffect(() => {
-    const isAdmin = localStorage.getItem("adminToken") === "secret-key-12345";
-    if (!isAdmin) {
+    if (!isAdmin()) {
       navigate("/login");
       return;
     }
@@ -76,7 +76,7 @@ const ProjectEdit = () => {
       if (headerFile) {
         const headerData = new FormData();
         headerData.append("files", headerFile);
-        const hRes = await fetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
+        const hRes = await adminFetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
           method: "POST", body: headerData
         });
         if (!hRes.ok) throw new Error("Image upload failed");
@@ -88,7 +88,7 @@ const ProjectEdit = () => {
       if (selectedFiles.length > 0) {
         const uploadData = new FormData();
         Array.from(selectedFiles).forEach(file => uploadData.append("files", file));
-        const res = await fetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
+        const res = await adminFetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
           method: "POST", body: uploadData
         });
         if (!res.ok) throw new Error("Image upload failed");
@@ -96,7 +96,7 @@ const ProjectEdit = () => {
       }
 
       // 4. 수정 요청 (PUT)
-      const projectRes = await fetch(`${API_BASE_URL}/api/projects/${id}`, {
+      const projectRes = await adminFetch(`${API_BASE_URL}/api/projects/${id}`, {
         method: "PUT", 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
@@ -111,7 +111,7 @@ const ProjectEdit = () => {
         alert("🎉 작품 정보가 성공적으로 수정되었습니다!");
         navigate(`/project/${id}`); // 수정 후 상세페이지로 이동
       }
-    } catch { alert("수정 중 에러 발생!"); }
+    } catch (err) { alert("수정 중 에러 발생! " + err.message); }
     finally { setIsSubmitting(false); }
   };
 

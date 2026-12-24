@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../../config';
+import { saveAdminToken } from '../../adminAuth';
 import './Login.css';
 
 const Login = () => {
@@ -20,7 +21,7 @@ const Login = () => {
 
     if (res.ok) {
       const data = await res.json();
-      localStorage.setItem("adminToken", data.token); 
+      saveAdminToken(data.token);
       alert("관리자님 환영합니다! 🧶");
       navigate("/");
     } else {

@@ -1,6 +1,7 @@
 
 import React, { useLayoutEffect, useRef } from 'react';
 import './Footer.css';
+import { clearAdminToken, isAdmin } from '../../adminAuth';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import bneedle from "../../assets/images/bneedle.svg";
@@ -20,10 +21,8 @@ const contacts = [
         { id: 3, icon:githubIcon, link:'https://github.com/hoilycat'}
       ];
 
-const isAdmin = localStorage.getItem("adminToken") === "secret-key-12345";
-
 const handleLogout = () => {
-  localStorage.removeItem("adminToken");
+  clearAdminToken();
   alert("로그아웃 되었습니다.");
   window.location.reload(); // 화면 새로고침해서 버튼들 숨기기
 };
@@ -161,7 +160,7 @@ export default function Footer() {
       </div>
 
       {/* 관리자면 로그아웃 버튼 보여주기 */}
-      {isAdmin && (
+      {isAdmin() && (
         <div className="admin-zone">
           <button onClick={handleLogout} className="logout-minimal-btn">
             LOGOUT

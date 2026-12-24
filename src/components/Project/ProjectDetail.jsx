@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { API_BASE_URL, getImageUrl } from '../../config';
+import { isAdmin as checkIsAdmin } from '../../adminAuth';
 import { BADGE_ICONS, getProjectBadges, getTechBadges, parseProjectNotes, splitDescription } from './projectNotes';
 import { fallbackProjects, mergeEditorialProject } from './fallbackProjects';
 import './ProjectDetail.css';
@@ -57,7 +58,7 @@ export default function ProjectDetail() {
   const [searchParams] = useSearchParams();
   const [project, setProject] = useState(null); 
   const [activeTab, setActiveTab] = useState('overview');
-  const isAdmin = localStorage.getItem("adminToken") === "secret-key-12345";
+  const isAdmin = checkIsAdmin();
 
   // 사진 확대 모달 상태
   const [zoomImg, setZoomImg] = useState(null);
