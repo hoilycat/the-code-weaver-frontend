@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../../config';
+import { adminFetch, isAdmin } from '../../adminAuth';
 import { buildProjectDescription, EMPTY_PROJECT_NOTES, PROJECT_TYPE_OPTIONS, TECH_OPTIONS } from './projectNotes';
 import './ProjectDetail.css';
 
@@ -24,8 +25,7 @@ const ProjectWrite = () => {
 
  // [보안 로직] 페이지 열리자마자 실행
   useEffect(() => {
-    const isAdmin = localStorage.getItem("adminToken") === "secret-key-12345";
-    if (!isAdmin) {
+    if (!isAdmin()) {
       alert("관리자 권한이 필요합니다. 로그인 페이지로 이동합니다.");
       navigate("/login"); // 로그인 안 했으면 쫓아냄
     }
@@ -82,7 +82,7 @@ const ProjectWrite = () => {
       if (headerFile) {
         const headerData = new FormData();
         headerData.append("files", headerFile); // 기존 API가 multiple용이라 "files"로 보냄
-        const hRes = await fetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
+        const hRes = await adminFetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
           method: "POST", body: headerData
         });
         if (!hRes.ok) throw new Error("Image upload failed");
@@ -94,7 +94,7 @@ const ProjectWrite = () => {
       if (selectedFiles.length > 0) {
         const uploadData = new FormData();
         Array.from(selectedFiles).forEach(file => uploadData.append("files", file));
-        const res = await fetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
+        const res = await adminFetch(`${API_BASE_URL}/api/projects/upload-multiple`, {
           method: "POST", body: uploadData
         });
         if (!res.ok) throw new Error("Image upload failed");
@@ -102,7 +102,7 @@ const ProjectWrite = () => {
       }
 
     // 3. 최종 저장
-    const projectRes = await fetch(`${API_BASE_URL}/api/projects`, {
+    const projectRes = await adminFetch(`${API_BASE_URL}/api/projects`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ 

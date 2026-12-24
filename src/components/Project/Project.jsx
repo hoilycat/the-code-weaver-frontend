@@ -1,6 +1,7 @@
 import React, { useCallback, useLayoutEffect, useRef, useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { API_BASE_URL, getImageUrl } from '../../config';
+import { isAdmin as checkIsAdmin } from '../../adminAuth';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Project.css';
@@ -49,7 +50,7 @@ export default function Project() {
   const sectionRef = useRef(null);
   const cardsRef = useRef([]);
 
-  const isAdmin = localStorage.getItem("adminToken") === "secret-key-12345";
+  const isAdmin = checkIsAdmin();
 
   const refreshProjectLayout = useCallback(() => {
     setTimeout(() => {
